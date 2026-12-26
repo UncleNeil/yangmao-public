@@ -7,115 +7,470 @@
 <meta name="description" content="每天核实免费福利：AI会员、Token、服务器、域名、正版软件、游戏。只发官方能领的，标注绑卡/实名/自动续费风险。">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0b0e17;--card:#151a2a;--card2:#1b2136;--text:#eef1f8;--muted:#9aa3b8;--gold:#f5c451;--red:#ff5a5a;--orange:#ff9f43;--green:#3ddc97;--gray:#8a93a6;--line:#262e47}
-body{background:radial-gradient(900px 500px at 80% -10%,#2a2150 0,transparent 60%),radial-gradient(700px 400px at -10% 10%,#123a3a 0,transparent 55%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
-header{padding:28px 18px 14px;max-width:1100px;margin:auto}
-.logo{font-size:34px;font-weight:900;letter-spacing:.02em}
-.logo span{color:var(--gold)}
-.sub{color:var(--muted);margin-top:6px;font-size:14px;line-height:1.6}
-.stats{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;color:var(--muted)}
-.stat b{color:var(--text);font-size:18px;margin-right:4px}
-.controls{position:sticky;top:0;z-index:10;background:rgba(11,14,23,.92);backdrop-filter:blur(10px);padding:12px 18px;border-bottom:1px solid var(--line)}
-.controls-inner{max-width:1100px;margin:auto}
-input[type=search]{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;outline:none}
-input[type=search]:focus{border-color:var(--gold)}
-.chips{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+:root{
+  --bg:#07090f;--bg2:#0b0e17;--card:rgba(21,26,42,.72);--card-solid:#151a2a;
+  --text:#f2f4fb;--muted:#9aa3b8;--faint:#6b748c;
+  --gold:#f5c451;--gold2:#ffdf8e;--red:#ff5a5a;--red2:#ff2e63;
+  --orange:#ff9f43;--green:#3ddc97;--gray:#8a93a6;
+  --line:rgba(148,163,205,.16);--line-strong:rgba(148,163,205,.32);
+  --radius:20px;--ease:cubic-bezier(.22,1,.36,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* ---------- ambient background ---------- */
+.aurora{position:fixed;inset:0;z-index:-3;overflow:hidden;background:
+  radial-gradient(1100px 560px at 85% -10%,rgba(88,60,220,.34),transparent 62%),
+  radial-gradient(900px 520px at -12% 8%,rgba(0,150,140,.26),transparent 58%),
+  radial-gradient(800px 600px at 50% 115%,rgba(255,46,99,.13),transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg) 42%)}
+.aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.aurora i:nth-child(1){width:520px;height:520px;left:-140px;top:-180px;background:#3b2a8f;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:440px;height:440px;right:-120px;top:6%;background:#0b5e63;animation:drift 27s ease-in-out infinite alternate-reverse}
+.aurora i:nth-child(3){width:380px;height:380px;left:38%;top:62%;background:#6e1738;opacity:.4;animation:drift 31s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(90px,60px,0) scale(1.14)}}
+.gridlines{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(rgba(148,163,205,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,205,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 78%);
+          mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 78%)}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E")}
+#progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--gold),var(--red2),#7c5cff);box-shadow:0 0 14px rgba(255,90,90,.65)}
+/* ---------- hero ---------- */
+header{max-width:1120px;margin:auto;padding:54px 20px 8px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.32em;color:var(--gold2);
+  border:1px solid rgba(245,196,81,.35);background:rgba(245,196,81,.07);padding:7px 14px 7px 12px;border-radius:999px;font-weight:700}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(61,220,151,.7);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,220,151,.55)}70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+h1.logo{font-size:clamp(44px,9vw,82px);font-weight:900;letter-spacing:.01em;line-height:1.08;margin-top:22px}
+h1.logo .ch{display:inline-block;will-change:transform,opacity}
+h1.logo .grad{background:linear-gradient(100deg,var(--gold2) 0%,var(--gold) 34%,#ff8a5c 68%,var(--red2) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 26px rgba(245,160,60,.28))}
+.sub{color:var(--muted);margin-top:16px;font-size:15.5px;line-height:1.75;max-width:640px}
+.sub b{color:var(--text)}
+.stats{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.stat{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  border:1px solid var(--line);border-radius:16px;padding:14px 18px 12px;min-width:118px;backdrop-filter:blur(8px);
+  transition:transform .45s var(--ease),border-color .45s}
+.stat:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.stat b{display:block;font-size:30px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.stat span{display:block;margin-top:7px;font-size:12px;color:var(--muted);letter-spacing:.14em}
+.stat.s b{color:var(--red);text-shadow:0 0 22px rgba(255,90,90,.45)}
+.stat.a b{color:var(--orange)}
+.stat.time{min-width:0;display:flex;align-items:center}
+.stat.time span{margin:0;font-size:12.5px;letter-spacing:.04em;line-height:1.6}
+/* ticker */
+.ticker{margin-top:30px;border-block:1px solid var(--line);overflow:hidden;position:relative;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:marquee 46s linear infinite;padding:11px 0}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.tick{flex:none;display:inline-flex;align-items:center;gap:8px;padding:0 22px;font-size:13px;color:var(--muted);white-space:nowrap}
+.tick i{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+.tick.s{color:#ffd9d9}.tick.s i{background:var(--red);box-shadow:0 0 10px rgba(255,90,90,.9)}
+.tick b{color:var(--text);font-weight:700}
+/* ---------- controls ---------- */
+.controls{position:sticky;top:0;z-index:40;margin-top:26px;
+  background:rgba(8,10,17,.78);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border-block:1px solid var(--line);padding:14px 20px 12px}
+.controls-inner{max-width:1120px;margin:auto}
+.search{position:relative}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--faint);pointer-events:none;transition:stroke .3s}
+.search input{width:100%;padding:14px 18px 14px 46px;border-radius:15px;border:1px solid var(--line);
+  background:rgba(21,26,42,.66);color:var(--text);font-size:16px;outline:none;
+  transition:border-color .3s,box-shadow .3s,background .3s}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{border-color:rgba(245,196,81,.65);background:rgba(21,26,42,.92);
+  box-shadow:0 0 0 4px rgba(245,196,81,.12),0 10px 34px rgba(0,0,0,.35)}
+.search:focus-within svg{stroke:var(--gold)}
+.chips{display:flex;gap:8px;margin-top:11px;overflow-x:auto;padding:2px 1px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;cursor:pointer}
-.chip.on{background:var(--gold);color:#1a1400;border-color:var(--gold);font-weight:700}
-main{max-width:1100px;margin:auto;padding:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.logo{font-size:28px}}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:9px}
-.card.s{border-color:rgba(255,90,90,.55);box-shadow:0 0 0 1px rgba(255,90,90,.15),0 10px 30px rgba(255,90,90,.08)}
-.top{display:flex;align-items:center;gap:8px}
-.tier{font-weight:900;font-size:12px;padding:4px 9px;border-radius:8px;color:#111}
-.tier.S{background:var(--red);color:#fff}.tier.A{background:var(--orange)}.tier.B{background:var(--green)}.tier.C{background:var(--gray)}
-.cat{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:999px}
-.count{margin-left:auto;font-size:12px;color:var(--gold);font-weight:700;white-space:nowrap}
-.count.urgent{color:var(--red)}
-h2{font-size:17px;line-height:1.4}
-.benefit{color:#d6dbee;font-size:14px;line-height:1.65}
-.meta{font-size:12.5px;color:var(--muted);line-height:1.7}
+.chip{flex:none;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(21,26,42,.55);
+  color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:color .25s,border-color .25s,background .25s,transform .18s var(--ease)}
+.chip:hover{color:var(--text);border-color:var(--line-strong);transform:translateY(-1px)}
+.chip:active{transform:scale(.94)}
+.chip.on{background:linear-gradient(120deg,var(--gold2),var(--gold));color:#211700;border-color:transparent;font-weight:800;
+  box-shadow:0 6px 20px rgba(245,196,81,.32)}
+.chip.on.tier-S{background:linear-gradient(120deg,#ff7a6b,var(--red2));color:#fff;box-shadow:0 6px 22px rgba(255,46,99,.4)}
+.chip .n{opacity:.62;font-weight:700;margin-left:5px;font-variant-numeric:tabular-nums}
+.result-line{max-width:1120px;margin:20px auto 0;padding:0 20px;color:var(--faint);font-size:12.5px;letter-spacing:.06em}
+.result-line b{color:var(--gold2);font-variant-numeric:tabular-nums}
+/* ---------- cards ---------- */
+main{max-width:1120px;margin:auto;padding:16px 20px 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}header{padding-top:38px}.stat{min-width:calc(33.3% - 8px);padding:12px 14px}.stat b{font-size:24px}.stat.time{flex:1 1 100%}}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:var(--radius);
+  background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.012) 46%),var(--card);
+  border:1px solid var(--line);backdrop-filter:blur(10px);overflow:hidden;isolation:isolate;
+  transition:transform .5s var(--ease),border-color .5s,box-shadow .5s}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .45s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(245,196,81,.13),transparent 46%)}
+.card:hover{transform:translateY(-5px);border-color:var(--line-strong);
+  box-shadow:0 22px 48px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.03) inset}
+.card:hover::before{opacity:1}
+.card.pre{opacity:0}
+.card.s{border-color:rgba(255,90,90,.5);
+  background:linear-gradient(165deg,rgba(255,90,90,.13),rgba(255,46,99,.04) 44%,rgba(255,255,255,.01)),var(--card);
+  box-shadow:0 14px 42px rgba(255,46,99,.14),0 0 0 1px rgba(255,90,90,.12) inset}
+.card.s:hover{border-color:rgba(255,120,110,.8);
+  box-shadow:0 26px 56px rgba(255,46,99,.24),0 0 34px rgba(255,90,90,.16)}
+.card.s::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.14) 48%,transparent 62%);
+  transform:translateX(-130%);animation:shine 4.6s var(--ease) infinite}
+@keyframes shine{0%,55%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}
+.card>*{position:relative;z-index:1}
+.ribbon{position:absolute;top:0;right:22px;z-index:2;background:linear-gradient(180deg,#ff7a6b,var(--red2));
+  color:#fff;font-size:11px;font-weight:800;letter-spacing:.18em;padding:6px 10px 8px;border-radius:0 0 9px 9px;
+  box-shadow:0 8px 20px rgba(255,46,99,.4)}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tier{font-weight:900;font-size:12px;padding:5px 11px;border-radius:9px;color:#161006;letter-spacing:.06em}
+.tier.S{background:linear-gradient(120deg,#ff8a70,var(--red2));color:#fff;box-shadow:0 4px 16px rgba(255,46,99,.5);animation:tierpulse 2.4s ease-in-out infinite}
+@keyframes tierpulse{0%,100%{box-shadow:0 4px 16px rgba(255,46,99,.45)}50%{box-shadow:0 4px 26px rgba(255,46,99,.85)}}
+.tier.A{background:linear-gradient(120deg,#ffc46b,var(--orange))}
+.tier.B{background:linear-gradient(120deg,#7dedba,var(--green))}
+.tier.C{background:linear-gradient(120deg,#aab3c5,var(--gray))}
+.cat{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.03)}
+.count{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gold2);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.count i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.count.urgent{color:#ff8f8f}.count.urgent i{background:var(--red);animation:ping 1.4s infinite}
+.count.perm{color:#6fe8b4}.count.perm i{background:var(--green)}
+.brand{font-size:11px;letter-spacing:.24em;color:var(--faint);font-weight:700;text-transform:uppercase;margin-bottom:-4px}
+.card h2{font-size:18.5px;line-height:1.42;font-weight:800;letter-spacing:.005em}
+.card.s h2{font-size:20px}
+.benefit{color:#d9dff0;font-size:14px;line-height:1.68}
+.meta{font-size:12.5px;color:var(--muted);line-height:1.75;border-top:1px dashed rgba(148,163,205,.18);padding-top:10px}
+.meta .price{color:var(--faint)}.meta .price s{text-decoration-color:rgba(255,90,90,.7)}
+.meta .dl{color:#c8d0e6}
 .risks{display:flex;gap:6px;flex-wrap:wrap}
-.risk{font-size:11.5px;padding:3px 8px;border-radius:999px;background:rgba(255,159,67,.14);color:#ffb26b;border:1px solid rgba(255,159,67,.35)}
-.risk.safe{background:rgba(61,220,151,.1);color:#6fe8b4;border-color:rgba(61,220,151,.3)}
-.foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:4px}
-.btn{flex:1;text-align:center;background:var(--gold);color:#1a1400;font-weight:800;text-decoration:none;padding:12px;border-radius:12px;font-size:15px}
-.btn:active{transform:scale(.98)}
-.src{font-size:11.5px;color:var(--muted);white-space:nowrap}
-.empty{text-align:center;color:var(--muted);padding:60px 0}
-footer{max-width:1100px;margin:auto;padding:10px 18px 40px;color:var(--muted);font-size:12.5px;line-height:1.8}
+.risk{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;
+  background:rgba(255,159,67,.12);color:#ffb26b;border:1px solid rgba(255,159,67,.34)}
+.risk.safe{background:rgba(61,220,151,.09);color:#6fe8b4;border-color:rgba(61,220,151,.3)}
+.foot{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:6px}
+.btn{position:relative;flex:1;overflow:hidden;text-align:center;text-decoration:none;font-weight:850;font-size:15px;
+  padding:13px 14px;border-radius:13px;color:#211700;background:linear-gradient(120deg,var(--gold2),var(--gold) 58%,#eda93c);
+  box-shadow:0 10px 26px rgba(245,196,81,.26);transition:transform .22s var(--ease),box-shadow .3s,filter .3s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.5) 50%,transparent 66%);
+  transform:translateX(-140%);transition:transform .65s var(--ease)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 16px 34px rgba(245,196,81,.36)}
+.btn:hover::after{transform:translateX(140%)}
+.btn:active{transform:scale(.965);transition-duration:.08s}
+.btn .arr{display:inline-block;margin-left:6px;transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.card.s .btn{background:linear-gradient(120deg,#ff9a6b,#ff5a5a 52%,var(--red2));color:#fff;
+  box-shadow:0 12px 30px rgba(255,46,99,.4)}
+.card.s .btn:hover{box-shadow:0 18px 40px rgba(255,46,99,.52)}
+.src{font-size:11.5px;color:var(--faint);white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+/* skeleton + empty */
+.skel{height:238px;border-radius:var(--radius);border:1px solid var(--line);
+  background:linear-gradient(100deg,rgba(255,255,255,.035) 40%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.035) 60%);
+  background-size:220% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{to{background-position:-120% 0}}
+.empty{text-align:center;color:var(--muted);padding:72px 20px;font-size:15px;line-height:2}
+.empty .big{font-size:40px;display:block;filter:grayscale(.3)}
+footer{max-width:1120px;margin:auto;padding:8px 20px 52px;color:var(--faint);font-size:12.5px;line-height:1.9;
+  border-top:1px solid var(--line)}
+footer b{color:var(--muted)}
+#toTop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;width:48px;height:48px;border-radius:50%;
+  border:1px solid var(--line-strong);background:rgba(21,26,42,.85);backdrop-filter:blur(10px);color:var(--gold2);
+  font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(14px) scale(.9);
+  transition:opacity .4s,transform .45s var(--ease),border-color .3s;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{border-color:rgba(245,196,81,.6);transform:translateY(-3px)}
+#toTop:active{transform:scale(.92)}
+:focus-visible{outline:2px solid rgba(245,196,81,.75);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}.ticker-track{animation:none}.card.pre{opacity:1}
+}
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="gridlines" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
 <header>
-  <div class="logo">🧧 羊毛<span>情报局</span></div>
-  <p class="sub">每天 3 次全网搜索核实，只收录官方能领的免费福利。绑卡、实名、自动续费都标清楚，不玩套路。</p>
-  <div class="stats" id="stats"></div>
+  <span class="eyebrow" data-hero><span class="dot"></span>DAILY VERIFIED · 每日核实</span>
+  <h1 class="logo" id="logo" aria-label="羊毛情报局"></h1>
+  <p class="sub" data-hero>每天 <b>3 次</b>全网搜索核实，只收录<b>官方能领</b>的免费福利——AI 会员、Token、服务器、域名、正版软件、游戏。绑卡、实名、自动续费都标清楚，不玩套路。</p>
+  <div class="stats" id="stats" data-hero></div>
+  <div class="ticker" id="ticker" hidden aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
 </header>
+
 <div class="controls"><div class="controls-inner">
-  <input type="search" id="q" placeholder="搜索产品、品牌、福利…">
-  <div class="chips" id="tiers"></div>
-  <div class="chips" id="cats"></div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    <input type="search" id="q" placeholder="搜索产品、品牌、福利…" aria-label="搜索福利">
+  </div>
+  <div class="chips" id="tiers" role="group" aria-label="按等级筛选"></div>
+  <div class="chips" id="cats" role="group" aria-label="按分类筛选"></div>
 </div></div>
-<main><div class="grid" id="grid"></div><div class="empty" id="empty" hidden>没有符合条件的福利，换个关键词试试。</div></main>
+
+<p class="result-line" id="resultLine"></p>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden><span class="big">🕳️</span>没有符合条件的福利，换个关键词或筛选试试。</div>
+</main>
 <footer id="foot"></footer>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11/dist/motion.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js" defer></script>
 <script>
-let deals=[], tier='全部', cat='全部', q='';
-const TIER_ORDER={S:0,A:1,B:2,C:3};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function countdown(d){
-  if(d.permanent) return '长期免费';
-  if(!d.deadlineAt) return '无明确截止';
-  const ms=new Date(d.deadlineAt)-Date.now();
-  if(ms<=0) return '已截止';
-  const h=Math.floor(ms/3600000), day=Math.floor(h/24);
-  if(day>=2) return '剩 '+day+' 天';
-  if(h>=1) return '剩 '+h+' 小时';
-  return '剩 '+Math.max(1,Math.floor(ms/60000))+' 分钟';
+'use strict';
+let deals = [], tier = '全部', cat = '全部', q = '';
+const TIER_ORDER = { S: 0, A: 1, B: 2, C: 3 };
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MotionLib = () => window.Motion || null;
+
+/* ---------- countdown ---------- */
+function countdown(d) {
+  if (d.permanent) return { text: '长期免费', cls: 'perm' };
+  if (!d.deadlineAt) return { text: '无明确截止', cls: '' };
+  const ms = new Date(d.deadlineAt) - Date.now();
+  if (ms <= 0) return { text: '已截止', cls: 'urgent' };
+  const h = Math.floor(ms / 3600000), day = Math.floor(h / 24);
+  if (day >= 2) return { text: '剩 ' + day + ' 天', cls: '' };
+  if (h >= 1) return { text: '剩 ' + h + ' 小时', cls: 'urgent' };
+  return { text: '剩 ' + Math.max(1, Math.floor(ms / 60000)) + ' 分钟', cls: 'urgent' };
 }
-function risks(d){
-  const r=[];
-  if(d.requiresCard)r.push('⚠️ 需绑卡');
-  if(d.autoRenew)r.push('⚠️ 自动续费');
-  if(d.requiresRealName)r.push('需实名');
-  if(d.newUserOnly)r.push('仅新用户');
-  if(d.regionLimit)r.push('地区限制');
-  return r.length?r.map(x=>`<span class="risk">${x}</span>`).join(''):'<span class="risk safe">无绑卡/实名标注</span>';
+function risks(d) {
+  const r = [];
+  if (d.requiresCard) r.push('⚠ 需绑卡');
+  if (d.autoRenew) r.push('⚠ 自动续费');
+  if (d.requiresRealName) r.push('需实名');
+  if (d.newUserOnly) r.push('仅新用户');
+  if (d.regionLimit) r.push('地区限制');
+  return r.length ? r.map(x => `<span class="risk">${x}</span>`).join('')
+                  : '<span class="risk safe">✓ 无绑卡 / 实名标注</span>';
 }
-function render(){
-  const list=deals.filter(d=>(tier==='全部'||d.tier===tier)&&(cat==='全部'||d.category===cat)&&(!q||(d.product+d.brand+d.benefit+d.category).toLowerCase().includes(q)))
-    .sort((a,b)=>TIER_ORDER[a.tier]-TIER_ORDER[b.tier]||(new Date(a.deadlineAt||'2999')-new Date(b.deadlineAt||'2999')));
-  document.getElementById('empty').hidden=list.length>0;
-  document.getElementById('grid').innerHTML=list.map(d=>{
-    const cd=countdown(d), urgent=/小时|分钟/.test(cd);
-    const dl=d.deadlineAt?new Date(d.deadlineAt).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
-    return `<article class="card ${d.tier==='S'?'s':''}">
-      <div class="top"><span class="tier ${d.tier}">${d.tier}级</span><span class="cat">${esc(d.category)}</span><span class="count ${urgent?'urgent':''}">${cd}</span></div>
-      <h2>${esc(d.product)}</h2>
-      <p class="benefit">${esc(d.benefit)}</p>
-      <p class="meta">${d.originalPrice?'原价 '+esc(d.originalPrice)+' · ':''}${esc(d.condition||'')}${dl?'<br>截止 '+dl:''}${d.regionLimit?'<br>'+esc(d.regionLimit):''}</p>
-      <div class="risks">${risks(d)}</div>
-      <div class="foot"><a class="btn" href="${esc(d.claimUrl)}" target="_blank" rel="noopener noreferrer">${d.claimIsOfficial?'官方领取':'查看领取方式'}</a><span class="src">来源 ${esc(d.sourceName||'')}</span></div>
-    </article>`}).join('');
+
+/* ---------- card render ---------- */
+function cardHTML(d) {
+  const cd = countdown(d);
+  const dl = d.deadlineAt ? new Date(d.deadlineAt).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+  const meta = [
+    d.originalPrice ? `<span class="price">原价 <s>${esc(d.originalPrice)}</s></span>` : '',
+    d.condition ? esc(d.condition) : '',
+    dl ? `<span class="dl">截止 ${dl}</span>` : '',
+    d.regionLimit ? esc(d.regionLimit) : ''
+  ].filter(Boolean).join('<br>');
+  return `<article class="card${d.tier === 'S' ? ' s' : ''}" data-id="${esc(d.id)}">
+    ${d.featured ? '<span class="ribbon">精选</span>' : ''}
+    <div class="top">
+      <span class="tier ${esc(d.tier)}">${esc(d.tier)} 级${d.tier === 'S' ? ' · 重磅' : ''}</span>
+      <span class="cat">${esc(d.category)}</span>
+      <span class="count ${cd.cls}" data-count="${esc(d.id)}"><i></i>${cd.text}</span>
+    </div>
+    ${d.brand ? `<p class="brand">${esc(d.brand)}</p>` : ''}
+    <h2>${esc(d.product)}</h2>
+    <p class="benefit">${esc(d.benefit)}</p>
+    ${meta ? `<p class="meta">${meta}</p>` : ''}
+    <div class="risks">${risks(d)}</div>
+    <div class="foot">
+      <a class="btn" href="${esc(d.claimUrl)}" target="_blank" rel="noopener noreferrer">${d.claimIsOfficial ? '官方领取' : '查看领取方式'}<span class="arr">→</span></a>
+      ${d.sourceName ? `<span class="src" title="来源 ${esc(d.sourceName)}">来源 ${esc(d.sourceName)}</span>` : ''}
+    </div>
+  </article>`;
 }
-function chips(id,vals,get,set){
-  const el=document.getElementById(id);
-  el.innerHTML=vals.map(v=>`<button class="chip ${get()===v?'on':''}" data-v="${v}">${v}</button>`).join('');
-  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{set(b.dataset.v);chips(id,vals,get,set);render();});
+
+let io = null;
+function reveal(el, delay) {
+  const M = MotionLib();
+  if (reduced || !M || !M.animate) { el.classList.remove('pre'); return; }
+  const anim = M.animate(el,
+    { opacity: [0, 1], transform: ['translateY(28px) scale(.975)', 'translateY(0px) scale(1)'] },
+    { duration: .7, delay, easing: [.22, 1, .36, 1] });
+  const done = () => { el.classList.remove('pre'); el.style.opacity = ''; el.style.transform = ''; };
+  if (anim && anim.finished) anim.finished.then(done).catch(done);
+  setTimeout(done, 1400 + delay * 1000);
 }
-fetch('deals.json').then(r=>r.json()).then(data=>{
-  deals=data.deals;
-  const c=t=>deals.filter(d=>d.tier===t).length;
-  document.getElementById('stats').innerHTML=`<div class="stat"><b>${deals.length}</b>条在架</div><div class="stat"><b style="color:var(--red)">${c('S')}</b>S级</div><div class="stat"><b style="color:var(--orange)">${c('A')}</b>A级</div><div class="stat">更新 ${new Date(data.generatedAt).toLocaleString('zh-CN')}</div>`;
-  document.getElementById('foot').textContent='数据由羊毛情报局每日核实官方活动页后收录，领取前请以官方页面为准。需绑卡/自动续费的福利记得提前取消。';
-  chips('tiers',['全部','S','A','B','C'],()=>tier,v=>tier=v);
-  chips('cats',['全部',...new Set(deals.map(d=>d.category))],()=>cat,v=>cat=v);
-  document.getElementById('q').oninput=e=>{q=e.target.value.trim().toLowerCase();render();};
-  render(); setInterval(render,60000);
-}).catch(()=>{document.getElementById('grid').innerHTML='<div class="empty">数据加载失败，请刷新。</div>';});
+function observeCards() {
+  const cards = [...document.querySelectorAll('.card.pre')];
+  if (!cards.length) return;
+  if (reduced || !('IntersectionObserver' in window)) { cards.forEach(c => c.classList.remove('pre')); return; }
+  if (io) io.disconnect();
+  io = new IntersectionObserver(entries => {
+    const visible = entries.filter(e => e.isIntersecting);
+    visible.forEach((e, i) => { io.unobserve(e.target); reveal(e.target, Math.min(i, 8) * .055); });
+  }, { threshold: .08, rootMargin: '0px 0px -4% 0px' });
+  cards.forEach(c => io.observe(c));
+  /* safety: never leave a card hidden */
+  setTimeout(() => document.querySelectorAll('.card.pre').forEach(c => {
+    const r = c.getBoundingClientRect();
+    if (r.top < innerHeight) reveal(c, 0);
+  }), 1600);
+}
+
+function currentList() {
+  return deals.filter(d =>
+    (tier === '全部' || d.tier === tier) &&
+    (cat === '全部' || d.category === cat) &&
+    (!q || (d.product + d.brand + d.benefit + d.category).toLowerCase().includes(q))
+  ).sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier] ||
+    (new Date(a.deadlineAt || '2999') - new Date(b.deadlineAt || '2999')));
+}
+
+function render() {
+  const list = currentList();
+  $('empty').hidden = list.length > 0;
+  $('resultLine').innerHTML = list.length
+    ? `共 <b>${list.length}</b> 条${tier !== '全部' ? ' · ' + tier + ' 级' : ''}${cat !== '全部' ? ' · ' + esc(cat) : ''} · 按等级与截止时间排序`
+    : '';
+  $('grid').innerHTML = list.map(cardHTML).join('');
+  document.querySelectorAll('.card').forEach(c => c.classList.add('pre'));
+  observeCards();
+}
+/* filter transition: quick fade/scale out, then re-render with stagger in */
+function renderAnimated() {
+  const grid = $('grid'), M = MotionLib();
+  if (reduced || !M || !M.animate || !grid.children.length) { render(); return; }
+  const anim = M.animate(grid, { opacity: [1, 0], transform: ['translateY(0px)', 'translateY(10px)'] },
+    { duration: .18, easing: 'ease-in' });
+  const swap = () => { grid.style.opacity = ''; grid.style.transform = ''; render(); };
+  if (anim && anim.finished) anim.finished.then(swap).catch(swap); else swap();
+  setTimeout(() => { if (grid.style.opacity === '0') swap(); }, 420);
+}
+
+/* ---------- chips ---------- */
+function chips(id, vals, get, set, counts) {
+  const el = $(id);
+  el.innerHTML = vals.map(v =>
+    `<button type="button" class="chip${get() === v ? ' on' : ''}${id === 'tiers' ? ' tier-' + v : ''}" data-v="${esc(v)}">${esc(v)}${counts && counts[v] != null ? `<span class="n">${counts[v]}</span>` : ''}</button>`
+  ).join('');
+  el.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    if (get() === b.dataset.v) return;
+    set(b.dataset.v); chips(id, vals, get, set, counts); renderAnimated();
+  });
+}
+
+/* ---------- hero animation (Anime.js, with fallback) ---------- */
+function heroIntro() {
+  const logo = $('logo');
+  logo.innerHTML = [...'羊毛'].map(c => `<span class="ch">${c}</span>`).join('') +
+                   [...'情报局'].map(c => `<span class="ch grad">${c}</span>`).join('');
+  if (reduced) return;
+  if (window.anime) {
+    anime.timeline({ easing: 'easeOutExpo' })
+      .add({ targets: '#logo .ch', opacity: [0, 1], translateY: [46, 0], rotateX: [-70, 0],
+             duration: 950, delay: anime.stagger(85) })
+      .add({ targets: '[data-hero]', opacity: [0, 1], translateY: [22, 0],
+             duration: 800, delay: anime.stagger(110) }, '-=620');
+  } else {
+    document.querySelectorAll('#logo .ch, [data-hero]').forEach((el, i) => {
+      el.animate([{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 750, delay: i * 80, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+    });
+  }
+}
+function countUp(el, target) {
+  if (reduced) { el.textContent = target; return; }
+  if (window.anime) {
+    const obj = { v: 0 };
+    anime({ targets: obj, v: target, duration: 1400, easing: 'easeOutExpo',
+            update: () => el.textContent = Math.round(obj.v) });
+  } else {
+    const t0 = performance.now();
+    (function step(t) {
+      const p = Math.min(1, (t - t0) / 1200);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 4)));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+}
+
+/* ---------- scroll progress + back to top + spotlight ---------- */
+function scrollFX() {
+  const bar = $('progress'), toTop = $('toTop');
+  const M = MotionLib();
+  if (M && M.scroll && !reduced) {
+    M.scroll(progress => { bar.style.transform = `scaleX(${progress})`; });
+  }
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (!M || !M.scroll || reduced) {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+      }
+      toTop.classList.toggle('show', scrollY > 720);
+    });
+  }, { passive: true });
+  toTop.onclick = () => scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  /* card spotlight follows pointer */
+  $('grid').addEventListener('pointermove', e => {
+    const card = e.target.closest('.card'); if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  }, { passive: true });
+}
+
+/* ---------- boot ---------- */
+heroIntro();
+scrollFX();
+$('grid').innerHTML = Array.from({ length: 6 }, () => '<div class="skel"></div>').join('');
+
+fetch('deals.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  deals = data.deals || [];
+  const c = t => deals.filter(d => d.tier === t).length;
+  $('stats').innerHTML =
+    `<div class="stat"><b data-n="${deals.length}">0</b><span>条在架福利</span></div>
+     <div class="stat s"><b data-n="${c('S')}">0</b><span>S 级重磅</span></div>
+     <div class="stat a"><b data-n="${c('A')}">0</b><span>A 级高价值</span></div>
+     <div class="stat time"><span>更新于 ${new Date(data.generatedAt).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}<br>每日 08:00 / 12:00 / 20:00 核实</span></div>`;
+  document.querySelectorAll('.stat b[data-n]').forEach(el => countUp(el, +el.dataset.n));
+
+  const hot = deals.filter(d => d.tier === 'S' || d.tier === 'A')
+    .sort((a, b) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier]).slice(0, 14);
+  if (hot.length) {
+    const items = hot.map(d =>
+      `<span class="tick${d.tier === 'S' ? ' s' : ''}"><i></i><b>${esc(d.tier)} 级</b>${esc(d.product)} · ${countdown(d).text}</span>`).join('');
+    $('tickerTrack').innerHTML = items + items;
+    $('ticker').hidden = false;
+  }
+
+  $('foot').innerHTML = '<b>羊毛情报局</b> · 数据由每日核实官方活动页后收录，领取前请以官方页面为准。标注需绑卡 / 自动续费的福利，记得提前取消，避免扣费。';
+  const tierCounts = { '全部': deals.length, S: c('S'), A: c('A'), B: c('B'), C: c('C') };
+  const cats = ['全部', ...new Set(deals.map(d => d.category))];
+  const catCounts = { '全部': deals.length };
+  cats.slice(1).forEach(k => catCounts[k] = deals.filter(d => d.category === k).length);
+  chips('tiers', ['全部', 'S', 'A', 'B', 'C'], () => tier, v => tier = v, tierCounts);
+  chips('cats', cats, () => cat, v => cat = v, catCounts);
+
+  let debounce;
+  $('q').addEventListener('input', e => {
+    clearTimeout(debounce);
+    debounce = setTimeout(() => { q = e.target.value.trim().toLowerCase(); render(); }, 130);
+  });
+
+  render();
+  /* refresh countdown labels in place — no re-render, no replayed animation */
+  setInterval(() => {
+    const byId = new Map(deals.map(d => [String(d.id), d]));
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const d = byId.get(el.dataset.count); if (!d) return;
+      const cd = countdown(d);
+      el.className = 'count ' + cd.cls;
+      el.innerHTML = '<i></i>' + cd.text;
+    });
+  }, 60000);
+}).catch(() => {
+  $('grid').innerHTML = '';
+  $('empty').hidden = false;
+  $('empty').innerHTML = '<span class="big">⚠️</span>数据加载失败，请刷新页面重试。';
+});
 </script>
 </body>
 </html>
